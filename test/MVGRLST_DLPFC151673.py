@@ -1,0 +1,41 @@
+import numpy as np
+import main
+import time
+import os
+import tool.file_tool as ft
+
+
+this_time = int(time.time())
+date = time.strftime("%m%d", time.localtime()) + "_" + str(this_time)
+
+section_id = '151673'
+num_cluster = 7
+
+# dataset name
+dataset_name = "dlpfc_" + section_id
+
+# creating save path
+image_path = './output/' + str(date) + '/image/' + dataset_name
+log_path = './output/' + str(date) + '/log/' + dataset_name
+
+# creating image folder
+if os.path.exists(image_path):
+    pass
+else:
+    ft.mkdir(image_path)
+
+# creating log folder
+if os.path.exists(log_path):
+    pass
+else:
+    ft.mkdir(log_path)
+
+seed_list = np.array(range(2000, 2020))
+#seed_list = [2023]
+
+import igraph
+
+for seed in seed_list:
+    main.run(section_id, dataset_name, num_cluster,
+             image_path=image_path, log_path=log_path,
+             date=date, seed=seed)
